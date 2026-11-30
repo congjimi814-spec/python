@@ -13,7 +13,7 @@ class Car:
 
     def total_price(self,discount,rate):
         total_cost = self.price * discount + self.price * rate
-        return round(total_cost,3)
+        return round(total_cost,2)
 
 c1 = Car("AA",6666)
 print(c1.__dict__) #字典形式输出C1 属性的全部内容
