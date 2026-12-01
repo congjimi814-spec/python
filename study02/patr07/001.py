@@ -1,7 +1,7 @@
 # 异常捕获
 try:
     print("123132")
-    print(name)
+    # print(name)
     print("123132")
 except NameError:      #捕获特定异常
     print("程序出错")
