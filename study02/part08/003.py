@@ -18,8 +18,6 @@ st.set_page_config(
     menu_items={}
 )
 
-
-
 # 大标题
 st.title("AI会话")
 
@@ -54,12 +52,22 @@ if text:
             {"role": "system", "content": system_prompt},       #content:内容可以自己填写(AI性格设定)
             *st.session_state.messages                  #content:内容可以自己填写(用户输入)
         ],
-        stream=False,                                                           #流式输出
+        stream=True,         #修改流式与非流式                                                  #流式输出
         reasoning_effort="low",                                                 # reasoning_effort:推理努力程度(可选值: low, medium, high)
         extra_body={"thinking": {"type": "enabled"}},                           
     )
+    # 非流式输出:
+    # print("------>AI回复:", response.choices[0].message.content)
+    # st.chat_message("assistant").write(response.choices[0].message.content)
 
-    print("------>AI回复:", response.choices[0].message.content)
-    st.chat_message("assistant").write(response.choices[0].message.content)
+    # 流式输出:
+    response_message = st.empty() #创建空组件,通过流式输出不断替换组件内容
+    full_response = ""
+    for chunk in response:
+        if chunk.choices[0].delta.content is not None:
+            content = chunk.choices[0].delta.content
+            full_response += content
+            response_message.chat_message("assistant").write(full_response)
+    
     # 保存AI回复的提示词
-    st.session_state.messages.append({"role": "assistant", "content": response.choices[0].message.content})
+    st.session_state.messages.append({"role": "assistant", "content": full_response})
