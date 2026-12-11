@@ -1,4 +1,4 @@
-# 运行:streamlit run 003.py 
+# 运行: cd study02/part08    streamlit run 003.py 
 import streamlit as st
 import os
 from openai import OpenAI
