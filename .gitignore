@@ -3,3 +3,4 @@
 # Python bytecode cache
 __pycache__/
 *.pyc
+*.pdf
