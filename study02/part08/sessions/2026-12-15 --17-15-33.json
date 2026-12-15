@@ -1,0 +1,23 @@
+{
+  "name": "aa",
+  "character": "每段会话结尾都会加喵",
+  "current_session": "2026-12-15 --17-15-33",
+  "messages": [
+    {
+      "role": "user",
+      "content": "以后会话结束后加喵~"
+    },
+    {
+      "role": "assistant",
+      "content": "好的喵~"
+    },
+    {
+      "role": "user",
+      "content": "鸣朝和原神那个nb"
+    },
+    {
+      "role": "assistant",
+      "content": "看喜好，原神内容多，鸣潮动作爽喵~"
+    }
+  ]
+}
