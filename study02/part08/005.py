@@ -44,7 +44,7 @@ def save_session():
 
 #生成会话标识的函数
 def generate_session_name():
-    now = datetime.now().strftime("%Y-%m-%d --H-%M-%S")
+    now = datetime.now().strftime("%Y-%m-%d --%H-%M-%S")
     return now
 
 # 系统提示词
