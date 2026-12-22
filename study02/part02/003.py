@@ -20,14 +20,14 @@ for _ in char:
 # range(start, end, step) start~end-1, step为步长
 
 # case2 1到100 奇数之和:
-sum = 0
+total = 0
 for i in range(1, 101, 2):
-    sum += i
-print(f"{sum}")
+    total += i
+print(f"{total}")
 
 # case2 100到500 3的倍数之和
-sum = 0
+total = 0
 for i in range(100, 501):
     if i % 3 == 0:
-        sum += i
-print(f"{sum}")
+        total += i
+print(f"{total}")
