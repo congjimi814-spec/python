@@ -10,6 +10,6 @@ except ZeroDivisionError:
 except :
     print("未知错误")
 else :                          #没有错误时运行
-    print("BMI值为:"+BMI)
+    print(f"BMI值为:{BMI:.2f}")
 finally:                        #必定运行
     print("程序结束运行")
