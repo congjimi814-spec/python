@@ -13,7 +13,7 @@ def get_movie_info(movie_info_url):
     pass
 
 # 保存到csv
-def save_all_movies():
+def save_all_movies(all_movies):
     pass
 
 # 主函数
@@ -35,7 +35,7 @@ def main():
     all_movies = []
     for movie in movie_list:
         movie_urls = movie.xpath(".//a[starts-with(@href,'/movie/')]/@href")
-        if not movie_urls:
+        if  movie_urls:
             # 电影详情url
             movie_info_url = TMBD_BASE_URL + movie_urls[0]
             # 发送请求
